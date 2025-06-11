@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home - Line Maintenance Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <!-- Font Awesome CDN for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .dashboard-container {
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+        margin-top: 4rem;
+      }
+      .card {
+        background: #fff;
+        border-radius: 1rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        padding: 2rem 2.5rem;
+        min-width: 260px;
+        text-align: center;
+        transition: box-shadow 0.2s;
+      }
+      .card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+      }
+      .card .icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: #007bff;
+      }
+      .card-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+      }
+      .card-value {
+        font-size: 2rem;
+        font-weight: bold;
+        margin-bottom: 0.25rem;
+      }
+      .card-length {
+        font-size: 1rem;
+        color: #555;
+      }
+      .navbar {
+        background: #222;
+        color: #fff;
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .navbar a {
+        color: #fff;
+        text-decoration: none;
+        margin-right: 1.5rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .navbar a.active,
+      .navbar a:hover {
+        color: #00bfff;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div style="font-weight: bold; font-size: 1.2rem">
+        33kV Line Maintenance - Galle CSC
+      </div>
+      <div>
+        <a href="/home" class="active"><i class="fa fa-home"></i> Home</a>
+        <a href="/report">Report</a>
+        <a href="/manage">Manage Records</a>
+      </div>
+    </nav>
+    <h2
+      style="
+        text-align: center;
+        margin-bottom: 30px;
+        color: var(--primary);
+        margin-top: 20px;
+      "
+    >
+      33kV Line Maintenance Monitoring System - Galle
+    </h2>
+    <div class="dashboard-container">
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-circle-check"></i></div>
+        <div class="card-title">Completed Line Sections</div>
+        <div class="card-value"><%= completedCount %></div>
+        <div class="card-length">Total Length: <%= completedLength %> km</div>
+      </div>
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-spinner"></i></div>
+        <div class="card-title">Ongoing Line Sections</div>
+        <div class="card-value"><%= ongoingCount %></div>
+        <div class="card-length">Total Length: <%= ongoingLength %> km</div>
+      </div>
+      <div class="card">
+        <div class="icon"><i class="fa-solid fa-exclamation-circle"></i></div>
+        <div class="card-title">Due Line Sections</div>
+        <div class="card-value"><%= dueCount %></div>
+        <div class="card-length">Total Length: <%= dueLength %> km</div>
+      </div>
+    </div>
+  </body>
+  <%- include('footer') %>
+</html>

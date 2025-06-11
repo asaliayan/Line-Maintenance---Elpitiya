@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Record</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/manage_records.css" />
+    <!-- Font Awesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      .navbar {
+        background: #222;
+        color: #fff;
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .navbar a {
+        color: #fff;
+        text-decoration: none;
+        margin-right: 1.5rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .navbar a.active,
+      .navbar a:hover {
+        color: #00bfff;
+      }
+    </style>
+    <script>
+        function calculateNextMaintenance() {
+            const startDate = document.querySelector('input[name="startingDate"]');
+            const cycle = document.querySelector('select[name="cycle"]');
+            const nextMaintenance = document.querySelector('input[name="nextMaintenanceDate"]');
+            if (startDate && cycle && startDate.value && cycle.value) {
+                const start = new Date(startDate.value);
+                const yearsToAdd = parseInt(cycle.value);
+                start.setFullYear(start.getFullYear() + yearsToAdd);
+                nextMaintenance.value = start.toISOString().split('T')[0];
+            }
+        }
+        document.addEventListener('DOMContentLoaded', () => {
+            const startDate = document.querySelector('input[name="startingDate"]');
+            const cycle = document.querySelector('select[name="cycle"]');
+            if (startDate && cycle) {
+                startDate.addEventListener('change', calculateNextMaintenance);
+                cycle.addEventListener('change', calculateNextMaintenance);
+            }
+        });
+    </script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div style="font-weight:bold; font-size:1.2rem;">33kV Line Maintenance - Galle CSC</div>
+        <div>
+            <a href="/home"><i class="fa fa-home"></i> Home</a>
+            <a href="/report">Report</a>
+            <a href="/manage">Manage Records</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Update Maintenance Record</h1>
+        <% if (record) { %>
+            <div class="primary-filters">
+                <h2>Edit Record</h2>
+                <form action="/updateRecord" method="POST" class="filter-form">
+                    <input type="hidden" name="serialNumber" value="<%= record.serial_number %>">
+                    <div class="filter-group">
+                        <label>Main Line Section:</label>
+                        <input type="text" name="mainLineSection" value="<%= record['Main line Section'] %>" required>
+                    </div>
+                    <div class="filter-group">
+                        <label>SINs in the Section:</label>
+                        <input type="text" name="sins" value="<%= record['SINs in the section'] %>" required>
+                    </div>
+                    <div class="filter-group">
+                        <label>Line Length (km):</label>
+                        <input type="number" step="0.1" name="lineLength" value="<%= record['Line Length (km)'] %>" required>
+                    </div>
+                    <div class="filter-group">
+                        <label>Cycle:</label>
+                        <select name="cycle" required>
+                            <option value="1" <%= record.Cycle === 1 ? 'selected' : '' %>>1</option>
+                            <option value="2" <%= record.Cycle === 2 ? 'selected' : '' %>>2</option>
+                            <option value="3" <%= record.Cycle === 3 ? 'selected' : '' %>>3</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Voltage:</label>
+                        <select name="voltage" required>
+                            <option value="11kV" <%= record.voltage === '11kV' ? 'selected' : '' %>>11kV</option>
+                            <option value="33kV" <%= record.voltage === '33kV' ? 'selected' : '' %>>33kV</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Last Interruption Date:</label>
+                        <input type="date" name="lastInterruptionDate" value="<%= record['last interruption date'].split('T')[0] %>" required>
+                    </div>
+                    <div class="filter-group">
+                        <label>Next Maintenance Date:</label>
+                        <input type="date" name="nextMaintenanceDate" value="<%= record['next maintenance date'].split('T')[0] %>" required>
+                    </div>
+                    <div class="filter-group">
+                        <label>Status:</label>
+                        <select name="status" required>
+                            <option value="ongoing" <%= record.status === 'ongoing' ? 'selected' : '' %>>Ongoing</option>
+                            <option value="new_line" <%= record.status === 'new_line' ? 'selected' : '' %>>New Line</option>
+                            <option value="completed" <%= record.status === 'completed' ? 'selected' : '' %>>Completed</option>
+                            <option value="not started yet" <%= record.status === 'not started yet' ? 'selected' : '' %>>Not Started Yet</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Starting Date:</label>
+                        <input type="date" name="startingDate" value="<%= record.starting_date.split('T')[0] %>" required>
+                    </div>
+                    <div class="filter-group">
+                        <label>Complete Date:</label>
+                        <input type="date" name="completeDate" value="<%= record.complete_date ? record.complete_date.split('T')[0] : '' %>">
+                    </div>
+                    <div class="filter-group">
+                        <label>Map Section ID (comma separated):</label>
+                        <input type="text" name="mapSectionId" value="<%= record.map_section_id.join(', ') %>" required>
+                    </div>
+                    <div class="filter-group">
+                        <label>Accumulated Length:</label>
+                        <input type="number" step="0.1" name="accumulatedLength" value="<%= record['accumulated length'] %>" required>
+                    </div>
+                    <button type="submit">Update Record</button>
+                </form>
+            </div>
+        <% } else { %>
+            <p>No record found to update.</p>
+        <% } %>
+    </div>
+    <%- include('footer') %>
+</body>
+</html>

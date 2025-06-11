@@ -1,0 +1,262 @@
+[
+  {
+    "Main line Section": "Section A to Section B",
+    "SINs in the section": "(AA-DD-100 to AA-DD-110) AA 101 AA 102 AA 103",
+    "Line Length (km)": 4.5,
+    "Cycle": 2,
+    "voltage": "33kV",
+    "last interruption date": "2024-06-10T00:00:00.000Z",
+    "next maintenance date": "2025-03-01T00:00:00.000Z",
+    "status": "ongoing",
+    "serial_number": "AAHT001",
+    "starting_date": "2023-03-01T00:00:00.000Z",
+    "complete_date": null,
+    "map_section_id": [
+      "GBSM7401",
+      "GBSM7411",
+      "GBSM7421"
+    ],
+    "accumulated length": 3.6
+  },
+  {
+    "Main line Section": "Section C to Section D",
+    "SINs in the section": "(BB-DD-120 to BB-DD-130) BB 121 BB 122",
+    "Line Length (km)": 6,
+    "Cycle": 1,
+    "voltage": "11kV",
+    "last interruption date": "2023-11-15T00:00:00.000Z",
+    "next maintenance date": "2024-04-15T00:00:00.000Z",
+    "status": "new_line",
+    "serial_number": "AAHT002",
+    "starting_date": "2023-04-15T00:00:00.000Z",
+    "complete_date": null,
+    "map_section_id": [
+      "GBSM7402",
+      "GBSM7412"
+    ],
+    "accumulated length": 0
+  },
+  {
+    "Main line Section": "Section E to Section F",
+    "SINs in the section": "(CC-DD-140 to CC-DD-150) CC 141 CC 142 CC 143",
+    "Line Length (km)": 5.3,
+    "Cycle": 3,
+    "voltage": "33kV",
+    "last interruption date": "2022-08-22T00:00:00.000Z",
+    "next maintenance date": "2026-05-10T00:00:00.000Z",
+    "status": "completed",
+    "serial_number": "AAHT003",
+    "starting_date": "2023-05-10T00:00:00.000Z",
+    "complete_date": "2024-04-12T00:00:00.000Z",
+    "map_section_id": [
+      "GBSM7403",
+      "GBSM7413",
+      "GBSM7423",
+      "GBSM7433"
+    ],
+    "accumulated length": 5.3
+  },
+  {
+    "Main line Section": "Section G to Section H",
+    "SINs in the section": "(DD-DD-160 to DD-DD-170) DD 161 DD 162",
+    "Line Length (km)": 3.8,
+    "Cycle": 2,
+    "voltage": "11kV",
+    "last interruption date": "2024-01-30T00:00:00.000Z",
+    "next maintenance date": "2025-06-25T00:00:00.000Z",
+    "status": "not started yet",
+    "serial_number": "AAHT004",
+    "starting_date": "2023-06-25T00:00:00.000Z",
+    "complete_date": null,
+    "map_section_id": [
+      "GBSM7404",
+      "GBSM7414"
+    ],
+    "accumulated length": 0
+  },
+  {
+    "Main line Section": "Section I to Section J",
+    "SINs in the section": "(EE-DD-180 to EE-DD-190) EE 181 EE 182 EE 183",
+    "Line Length (km)": 7.2,
+    "Cycle": 1,
+    "voltage": "11kV",
+    "last interruption date": "2023-03-11T00:00:00.000Z",
+    "next maintenance date": "2024-07-05T00:00:00.000Z",
+    "status": "ongoing",
+    "serial_number": "AAHT005",
+    "starting_date": "2023-07-05T00:00:00.000Z",
+    "complete_date": null,
+    "map_section_id": [
+      "GBSM7405",
+      "GBSM7415",
+      "GBSM7425"
+    ],
+    "accumulated length": 4.5
+  },
+  {
+    "Main line Section": "Section K to Section L",
+    "SINs in the section": "(FF-DD-200 to FF-DD-210) FF 201 FF 202",
+    "Line Length (km)": 4.9,
+    "Cycle": 3,
+    "voltage": "33kV",
+    "last interruption date": "2024-09-05T00:00:00.000Z",
+    "next maintenance date": "2026-08-20T00:00:00.000Z",
+    "status": "new_line",
+    "serial_number": "AAHT006",
+    "starting_date": "2023-08-20T00:00:00.000Z",
+    "complete_date": null,
+    "map_section_id": [
+      "GBSM7406",
+      "GBSM7416"
+    ],
+    "accumulated length": 0
+  },
+  {
+    "Main line Section": "Section M to Section N",
+    "SINs in the section": "(GG-DD-220 to GG-DD-230) GG 221 GG 222 GG 223",
+    "Line Length (km)": 6.5,
+    "Cycle": 3,
+    "voltage": "33kV",
+    "last interruption date": "2022-12-18T00:00:00.000Z",
+    "next maintenance date": "2025-09-12T00:00:00.000Z",
+    "status": "completed",
+    "serial_number": "AAHT007",
+    "starting_date": "2023-09-12T00:00:00.000Z",
+    "complete_date": "2024-04-14T00:00:00.000Z",
+    "map_section_id": [
+      "GBSM7407",
+      "GBSM7417",
+      "GBSM7427"
+    ],
+    "accumulated length": 6.5
+  },
+  {
+    "Main line Section": "Section O to Section P",
+    "SINs in the section": "(HH-DD-240 to HH-DD-250) HH 241 HH 242",
+    "Line Length (km)": 5.1,
+    "Cycle": 3,
+    "voltage": "33kV",
+    "last interruption date": "2024-04-28T00:00:00.000Z",
+    "next maintenance date": "2026-10-01T00:00:00.000Z",
+    "status": "not started yet",
+    "serial_number": "AAHT008",
+    "starting_date": "2023-10-01T00:00:00.000Z",
+    "complete_date": null,
+    "map_section_id": [
+      "GBSM7408",
+      "GBSM7418"
+    ],
+    "accumulated length": 0
+  },
+  {
+    "Main line Section": "Section Q to Section R",
+    "SINs in the section": "(II-DD-260 to II-DD-270) II 261 II 262 II 263",
+    "Line Length (km)": 4.7,
+    "Cycle": 3,
+    "voltage": "11kV",
+    "last interruption date": "2023-07-07T00:00:00.000Z",
+    "next maintenance date": "2026-11-18T00:00:00.000Z",
+    "status": "ongoing",
+    "serial_number": "AAHT009",
+    "starting_date": "2023-11-18T00:00:00.000Z",
+    "complete_date": null,
+    "map_section_id": [
+      "GBSM7409",
+      "GBSM7419",
+      "GBSM7429"
+    ],
+    "accumulated length": 3.1
+  },
+  {
+    "Main line Section": "Section S to Section T",
+    "SINs in the section": "(JJ-DD-280 to JJ-DD-290) JJ 281 JJ 282",
+    "Line Length (km)": 6.3,
+    "Cycle": 2,
+    "voltage": "33kV",
+    "last interruption date": "2024-10-21T00:00:00.000Z",
+    "next maintenance date": "2025-12-05T00:00:00.000Z",
+    "status": "new_line",
+    "serial_number": "AAHT010",
+    "starting_date": "2023-12-05T00:00:00.000Z",
+    "complete_date": null,
+    "map_section_id": [
+      "GBSM7410",
+      "GBSM7420",
+      "GBSM7430"
+    ],
+    "accumulated length": 0
+  },
+  {
+    "Main line Section": "Naindawa DDLO to Abakade Junction DDLO",
+    "SINs in the section": "112 , 225, 500",
+    "Line Length (km)": 4.6,
+    "Cycle": 3,
+    "voltage": "33kV",
+    "last interruption date": "2025-06-02T00:00:00.000Z",
+    "next maintenance date": "2028-05-02T00:00:00.000Z",
+    "status": "new_line",
+    "serial_number": "ZZ001",
+    "starting_date": "2025-05-02T00:00:00.000Z",
+    "complete_date": null,
+    "map_section_id": [
+      "gb1200",
+      "gb1300"
+    ],
+    "accumulated length": 0
+  },
+  {
+    "Main line Section": "Yakkalamulla DDLO to Karagoda DDLO",
+    "SINs in the section": "117, 255,500",
+    "Line Length (km)": 9.4,
+    "Cycle": 2,
+    "voltage": "33kV",
+    "last interruption date": "2025-05-28T00:00:00.000Z",
+    "next maintenance date": "2027-05-12T00:00:00.000Z",
+    "status": "ongoing",
+    "serial_number": "zz002",
+    "starting_date": "2025-05-12T00:00:00.000Z",
+    "complete_date": null,
+    "map_section_id": [
+      "vt100",
+      "vu200"
+    ],
+    "accumulated length": 2.3
+  },
+  {
+    "Main line Section": "test_1 to test_2",
+    "SINs in the section": "225,455,256,855",
+    "Line Length (km)": 8.2,
+    "Cycle": 3,
+    "voltage": "33kV",
+    "last interruption date": "2025-05-21T00:00:00.000Z",
+    "next maintenance date": "2028-01-20T00:00:00.000Z",
+    "status": "ongoing",
+    "serial_number": "ZZ003",
+    "starting_date": "2025-01-20T00:00:00.000Z",
+    "complete_date": null,
+    "map_section_id": [
+      "vy001",
+      "vy002"
+    ],
+    "accumulated length": 2.6
+  },
+  {
+    "Main line Section": "test_1 to test_3",
+    "SINs in the section": "011,233,566,400",
+    "Line Length (km)": 10.5,
+    "Cycle": 1,
+    "voltage": "33kV",
+    "last interruption date": "2023-06-06T00:00:00.000Z",
+    "next maintenance date": "2024-01-01T00:00:00.000Z",
+    "status": "ongoing",
+    "serial_number": "QQ001",
+    "starting_date": "2023-01-01T00:00:00.000Z",
+    "complete_date": "2023-06-06T00:00:00.000Z",
+    "map_section_id": [
+      "ff001",
+      "bb002",
+      "mm31"
+    ],
+    "accumulated length": 10.5
+  }
+]

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>33kV Line Maintenance - Galle CSC</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+      .navbar {
+        background: #222;
+        color: #fff;
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .navbar a {
+        color: #fff;
+        text-decoration: none;
+        margin-right: 1.5rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .navbar a.active,
+      .navbar a:hover {
+        color: #00bfff;
+      }
+
+      .engaging-btn {
+            background: linear-gradient(90deg, #4e54c8, #8f94fb);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 20px 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(78,84,200,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .engaging-btn:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 8px 32px rgba(78,84,200,0.3);
+            background: linear-gradient(90deg, #8f94fb, #4e54c8);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+      <div style="font-weight: bold; font-size: 1.2rem">
+        33kV Line Maintenance - Galle CSC
+      </div>
+      <div>
+        <a href="/home" ><i class="fa fa-home"></i> Home</a>
+        <a href="/report" class="active">Report</a>
+        <a href="/manage">Manage Records</a>
+      </div>
+    </nav>
+    <main class="container">
+        <h2 style="text-align:center; margin-bottom: 30px; color: var(--primary);">33kV Line Maintenance Monitoring System - Galle</h2>
+        <section class="download-section">
+            <h3>Download Data</h3>
+            <div style="display: flex; gap: 20px; justify-content: center; margin-bottom: 10px; flex-wrap: wrap;">
+                <a class="button engaging-btn" style="text-align:center; min-width:220px;" href="/download-csv?voltage=<%= voltageFilter %>&cycle=<%= cycleFilter %>&rangeStartDate=<%= rangeStartDate %>&rangeEndDate=<%= rangeEndDate %>&dateField=<%= dateField %>&filterApplied=<%= filterApplied %>&serialNumber=<%= serialNumber %>&mapSectionId=<%= mapSectionId %>">
+                    <i class="fa fa-download"></i> Download Data as CSV
+                </a>
+                <a class="button engaging-btn" style="text-align:center; min-width:220px; background: var(--accent); color: #222;" href="/download-all-csv">
+                    <i class="fa fa-database"></i> Download All Data as CSV
+                </a>
+            </div>
+        </section>
+        <section class="primary-filters">
+            <h2>Pending Maintenance Filters</h2>
+            <form class="filter-form" action="/report" method="GET">
+                <div class="filter-group">
+                    <label>Voltage:</label>
+                    <select name="voltage">
+                        <option value="all" <%= voltageFilter === 'all' ? 'selected' : '' %>>All</option>
+                        <option value="33kV" <%= voltageFilter === '33kV' ? 'selected' : '' %>>33kV</option>
+                        <option value="11kV" <%= voltageFilter === '11kV' ? 'selected' : '' %>>11kV</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Cycle:</label>
+                    <select name="cycle">
+                        <option value="all" <%= cycleFilter === 'all' ? 'selected' : '' %>>All</option>
+                        <option value="1" <%= cycleFilter === '1' ? 'selected' : '' %>>1</option>
+                        <option value="2" <%= cycleFilter === '2' ? 'selected' : '' %>>2</option>
+                        <option value="3" <%= cycleFilter === '3' ? 'selected' : '' %>>3</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <input type="checkbox" id="pendingMaintenance" name="filterApplied" value="pending-maintenance" <%= filterApplied === 'pending-maintenance' ? 'checked' : '' %>>
+                    <label for="pendingMaintenance">Show only Pending Maintenance</label>
+                </div>
+                <button type="submit">Filter</button>
+            </form>
+        </section>
+        <section class="date-range-filter">
+            <h2>Date Range Filter</h2>
+            <form class="filter-form" action="/report" method="GET">
+                <div class="filter-group">
+                    <label>Start Date:</label>
+                    <input type="date" name="rangeStartDate" value="<%= rangeStartDate %>">
+                </div>
+                <div class="filter-group">
+                    <label>End Date:</label>
+                    <input type="date" name="rangeEndDate" value="<%= rangeEndDate %>">
+                </div>
+                <div class="filter-group">
+                    <label>Date Field:</label>
+                    <select name="dateField">
+                        <option value="all" <%= dateField === 'all' ? 'selected' : '' %>>All</option>
+                        <option value="starting_date" <%= dateField === 'starting_date' ? 'selected' : '' %>>Starting Date</option>
+                        <option value="next_maintenance_date" <%= dateField === 'next_maintenance_date' ? 'selected' : '' %>>Next Maintenance Date</option>
+                    </select>
+                </div>
+                <button type="submit">Apply Date Filter</button>
+            </form>
+        </section>
+        <section class="search-section">
+            <h2>Search</h2>
+            <form class="filter-form" action="/report" method="GET">
+                <div class="filter-group">
+                    <label>Serial Number:</label>
+                    <input type="text" name="serialNumber" autocomplete="off" value="<%= serialNumber %>">
+                </div>
+                <div class="filter-group">
+                    <label>Map Section ID:</label>
+                    <input type="text" name="mapSectionId" autocomplete="off" value="<%= mapSectionId %>">
+                </div>
+                <button type="submit">Search</button>
+            </form>
+        </section>
+        <section>
+            <% if (data.length === 0) { %>
+                <p>No results to display. Apply filters or search to see data.</p>
+            <% } else { %>
+            <div class="cards-container">
+                <% data.forEach(item => { %>
+                <div class="compact-card">
+                    <div class="compact-details">
+                        <span><strong>SN:</strong> <%= item.serial_number %></span>
+                        <span><strong>SINs:</strong> <%= item['SINs in the section'] %></span>
+                        <span><strong>Voltage:</strong> <%= item.voltage %></span>
+                        <span><strong>Cycle:</strong> <%= item.Cycle %></span>
+                        <span><strong>Length:</strong> <%= item['Line Length (km)'] %> km</span>
+                        <span><strong>Next Mtn:</strong> <%= item['next maintenance date'] %></span>
+                        <span><strong>Status:</strong> <%= item.status %></span>
+                        <span><strong>Starting Date:</strong> <%= item.starting_date %></span>
+                        <span><strong>Complete Date:</strong> <%= item.complete_date || 'N/A' %></span>
+                        <span><strong>Map Section ID:</strong> <%= Array.isArray(item.map_section_id) ? item.map_section_id.join(', ') : item.map_section_id %></span>
+                        <span><strong>Accumulated Length:</strong> <%= item['accumulated length'] %> km</span>
+                    </div>
+                </div>
+                <% }) %>
+            </div>
+            <% } %>
+        </section>
+    </main>
+    
+</body>
+<%- include('footer') %>
+</html>

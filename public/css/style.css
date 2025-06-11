@@ -1,0 +1,319 @@
+/* Theme Colors */
+:root {
+  --primary: #1e3a8a;
+  --secondary: #4b5eaa;
+  --accent: #22d3ee;
+  --primary-gradient: linear-gradient(90deg, var(--primary), var(--secondary));
+  --primary-gradient-reverse: linear-gradient(
+    90deg,
+    var(--secondary),
+    var(--primary)
+  );
+  --accent-gradient: linear-gradient(90deg, var(--accent), var(--secondary));
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  background: #222;
+  color: #fff;
+}
+
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 30px;
+}
+
+/* Navbar Styling */
+.navbar {
+  background: var(--primary-gradient);
+  padding: 1rem 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: center;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: 1.1em;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.navbar ul li a:hover {
+  color: var(--accent);
+}
+
+/* Main Heading */
+h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.5em;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Filter Sections (General Styling) */
+.primary-filters,
+.date-range-filter,
+.search-section {
+  background: linear-gradient(to bottom, #ffffff, #f9fafb);
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  margin-bottom: 40px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  border: 1.5px solid #e5e7eb; /* lighter border */
+}
+
+.primary-filters:hover,
+.date-range-filter:hover,
+.search-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.primary-filters h2,
+.date-range-filter h2,
+.search-section h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: var(--primary);
+  font-size: 1.6em;
+  font-weight: 600;
+  border-bottom: 1.5px solid #e5e7eb;
+  padding-bottom: 8px;
+}
+
+/* Form Styling */
+.filter-form {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-group label {
+  font-size: 1.1em;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+select,
+input[type="date"],
+input[type="text"] {
+  padding: 10px;
+  font-size: 1em;
+  border-radius: 8px;
+  border: 2px solid var(--secondary);
+  width: 180px;
+  background-color: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+select:focus,
+input[type="date"]:focus,
+input[type="text"]:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  outline: none;
+}
+
+button {
+  padding: 12px 25px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: 500;
+  text-transform: uppercase;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+button:hover {
+  background: var(--secondary);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* Add this near the filter section styles */
+.download-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.download-form {
+  display: inline-block;
+}
+
+.download-form button {
+  padding: 12px 25px;
+  background: #093d46;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: 500;
+  text-transform: uppercase;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.download-form button:hover {
+  background: var(--secondary);
+  transform: scale(1.05);
+}
+
+.download-form button:active {
+  transform: scale(0.98);
+}
+
+/* Compacted Cards Container */
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+/* Compact Card Styling */
+.compact-card {
+  background: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid var(--secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Slightly increased for readability with more fields */
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.compact-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.compact-card h3 {
+  margin: 0;
+  color: var(--primary);
+  font-size: 1.4em;
+  font-weight: 600;
+}
+
+.card-title {
+  color: #1b1a1a;
+  text-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+}
+
+.card-value {
+  color: #093d46;
+  text-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
+}
+
+.compact-details {
+  display: flex;
+  gap: 20px; /* Increased from 15px to fit more fields */
+  flex-wrap: wrap;
+  color: #4b5563;
+  font-size: 0.9em; /* Slightly reduced for compactness */
+}
+
+.compact-details span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.compact-details strong {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* No Results Message */
+.cards-container p {
+  text-align: center;
+  font-size: 1.1em;
+  color: var(--secondary);
+  padding: 15px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+
+  .filter-form {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  select,
+  input[type="date"],
+  input[type="text"] {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  button {
+    width: 100%;
+    max-width: 200px;
+  }
+
+  .compact-card {
+    padding: 12px;
+  }
+
+  .compact-card h3 {
+    font-size: 1.2em;
+  }
+
+  .compact-details {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .compact-details {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+}

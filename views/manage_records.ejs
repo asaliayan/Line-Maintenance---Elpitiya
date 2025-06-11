@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manage Records</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/manage_records.css" />
+    <!-- Font Awesome CDN for icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      .navbar {
+        background: #222;
+        color: #fff;
+        padding: 1rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .navbar a {
+        color: #fff;
+        text-decoration: none;
+        margin-right: 1.5rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+      .navbar a.active,
+      .navbar a:hover {
+        color: #00bfff;
+      }
+    </style>
+    <script>
+      function calculateNextMaintenance() {
+        const startDate = document.querySelector(
+          'input[name="startingDate"]'
+        ).value;
+        const cycle = document.querySelector('select[name="cycle"]').value;
+        const nextMaintenance = document.querySelector(
+          'input[name="nextMaintenanceDate"]'
+        );
+
+        if (startDate && cycle) {
+          const start = new Date(startDate);
+          const yearsToAdd = parseInt(cycle);
+          start.setFullYear(start.getFullYear() + yearsToAdd);
+          nextMaintenance.value = start.toISOString().split("T")[0];
+        }
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const startDate = document.querySelector('input[name="startingDate"]');
+        const cycle = document.querySelector('select[name="cycle"]');
+        startDate.addEventListener("change", calculateNextMaintenance);
+        cycle.addEventListener("change", calculateNextMaintenance);
+      });
+    </script>
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div style="font-weight: bold; font-size: 1.2rem">
+        33kV Line Maintenance - Galle CSC
+      </div>
+      <div>
+        <a href="/home"><i class="fa fa-home"></i> Home</a>
+        <a href="/report">Report</a>
+        <a href="/manage" class="active">Manage Records</a>
+      </div>
+    </nav>
+
+    <div class="container">
+      <h1>Manage Maintenance Records</h1>
+
+      <!-- Add New Record Form -->
+      <div class="primary-filters">
+        <h2>Add New Record</h2>
+        <form action="/add" method="POST" class="filter-form">
+          <div class="filter-group">
+            <label>Main Line Section:</label>
+            <input type="text" name="mainLineSection" required />
+          </div>
+          <div class="filter-group">
+            <label>SINs in the Section:</label>
+            <input type="text" name="sins" required />
+          </div>
+          <div class="filter-group">
+            <label>Line Length (km):</label>
+            <input type="number" step="0.1" name="lineLength" required />
+          </div>
+          <div class="filter-group">
+            <label>Cycle:</label>
+            <select name="cycle" required>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Voltage:</label>
+            <select name="voltage" required>
+              <option value="11kV">11kV</option>
+              <option value="33kV">33kV</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Last Interruption Date:</label>
+            <input type="date" name="lastInterruptionDate" required />
+          </div>
+          <div class="filter-group">
+            <label>Next Maintenance Date:</label>
+            <input type="date" name="nextMaintenanceDate" required readonly />
+          </div>
+          <div class="filter-group">
+            <label>Status:</label>
+            <select name="status" required>
+              <option value="ongoing">Ongoing</option>
+              <option value="new_line">New Line</option>
+              <option value="completed">Completed</option>
+              <option value="not started yet">Not Started Yet</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Serial Number:</label>
+            <input type="text" name="serialNumber" required />
+          </div>
+          <div class="filter-group">
+            <label>Starting Date:</label>
+            <input type="date" name="startingDate" required />
+          </div>
+          <div class="filter-group">
+            <label>Complete Date:</label>
+            <input type="date" name="completeDate" />
+          </div>
+          <div class="filter-group">
+            <label>Map Section ID (comma separated):</label>
+            <input type="text" name="mapSectionId" required />
+          </div>
+          <div class="filter-group">
+            <label>Accumulated Length:</label>
+            <input type="number" step="0.1" name="accumulatedLength" required />
+          </div>
+          <button type="submit">Add Record</button>
+        </form>
+      </div>
+
+      <!-- Update/Delete Records -->
+      <div class="primary-filters">
+        <h2>Update or Delete Records</h2>
+        <form action="/manage" method="GET" class="filter-form">
+          <div class="filter-group">
+            <label>Search by Serial Number:</label>
+            <input
+              type="text"
+              name="serialNumber"
+              placeholder="Enter Serial Number"
+              autocomplete="off"
+            />
+          </div>
+          <div class="filter-group">
+            <label>Search by Map Section ID:</label>
+            <input
+              type="text"
+              name="mapSectionId"
+              placeholder="Enter Map Section ID"
+              autocomplete="off"
+            />
+          </div>
+          <button type="submit">Search</button>
+        </form>
+        <% if (records && records.length > 0) { %> <% records.forEach(record =>
+        { %>
+        <div class="compact-card">
+          <h3>Serial Number: <%= record.serial_number %></h3>
+          <div class="compact-details">
+            <span
+              ><strong>Main Line:</strong> <%= record["Main line Section"]
+              %></span
+            >
+            <span><strong>Voltage:</strong> <%= record.voltage %></span>
+            <span><strong>Cycle:</strong> <%= record.Cycle %></span>
+            <span
+              ><strong>Length:</strong> <%= record["Line Length (km)"] %>
+              km</span
+            >
+            <span
+              ><strong>Next Mtn:</strong> <%= record["next maintenance date"]
+              %></span
+            >
+            <span><strong>Status:</strong> <%= record.status %></span>
+            <span
+              ><strong>Map Section ID:</strong> <%=
+              Array.isArray(record.map_section_id) ?
+              record.map_section_id.join(', ') : record.map_section_id %></span
+            >
+          </div>
+          <form action="/update" method="POST" style="display: inline">
+            <input
+              type="hidden"
+              name="serialNumber"
+              value="<%= record.serial_number %>"
+            />
+            <button type="submit">Update</button>
+          </form>
+          <form action="/delete" method="POST" style="display: inline">
+            <input
+              type="hidden"
+              name="serialNumber"
+              value="<%= record.serial_number %>"
+            />
+            <button type="submit" onclick="return confirm('Are you sure?')">
+              Delete
+            </button>
+          </form>
+        </div>
+        <% }) %> <% } else if (records && records.length === 0) { %>
+        <p>No records found.</p>
+        <% } %>
+      </div>
+    </div>
+    <script>
+      // Show popup alert if redirected with success query
+      document.addEventListener("DOMContentLoaded", function () {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("success") === "add") {
+          alert("Record added successfully!");
+        } else if (params.get("success") === "update") {
+          alert("Record updated successfully!");
+        }
+      });
+    </script>
+  </body>
+  <%- include('footer') %>
+</html>
